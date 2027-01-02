@@ -1,0 +1,20 @@
+[package]
+name = "annex-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+name = "annex_core"
+crate-type = ["rlib", "cdylib", "staticlib"]
+
+[dependencies]
+snow = "=0.10.0"
+serde = { version = "=1.0.228", features = ["derive"] }
+serde_json = "=1.0.145"
+time = { version = "=0.3.44", features = ["parsing"] }
+zeroize = "=1.8.2"
+jni = "=0.21.1"
+
+[dev-dependencies]
+hex = "=0.4.3"

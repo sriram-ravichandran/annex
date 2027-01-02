@@ -1,0 +1,15 @@
+# ADR 002: Shared Noise implementation, conditional development selection
+
+Status: development candidate; release/security gate remains open. Date: 2026-10-14.
+
+Both applications call the same Rust `annex-core` library. It wraps Snow 0.10.0 (MIT/Apache-2.0) using `Noise_NNpsk0_25519_AESGCM_SHA256`, not an app-designed HMAC/HKDF handshake. JNI serves Kotlin; a C ABI and static XCFramework serve Swift. The mobile OS provides secure random generation for QR secrets and Snow supplies ephemeral-key randomness. Dependencies are pinned and Cargo.lock is committed.
+
+Snow's upstream README explicitly states it has not received a formal audit. This repository does **not** claim Snow or Annex is audited, or that the blueprint's reviewed-library selection gate is satisfied for release. Before daily use, review this choice, run the published vector and both language-binding tests, inspect dependency advisories, and test actual encrypted BLE interoperability. If the review requires an audited implementation, replace this backend behind `PeerAuthenticator`; do not weaken authentication or substitute custom cryptography.
+
+Phone initiates; watch responds. Prologue is UTF-8 `Annex/v1/<pairingId>`. Pairing ID is 16 CSPRNG bytes encoded as 32 lowercase hex characters. PSK is 32 CSPRNG bytes in a watch-only, two-minute private QR. Owner confirmation on the watch happens after the encrypted phone READY; the watch withholds its encrypted READY until confirmation. Secret persistence uses Keystore AES-GCM and device-only after-first-unlock Keychain. OS bonding/ANCS authorization remains a separate system concern. Re-pairing changes trust, not health history.
+
+Every new connection performs a new handshake. The handshake hash identifies its session. First traffic in each direction must be `SESSION_READY`; no health data is sent during the handshake. Snow owns ordered directional nonce states. Replay, tamper, sequence mismatch, interrupted ciphertext and authenticated-header mismatch close the session; no nonce rewind or plaintext fallback exists.
+
+Authenticated plaintext begins with a 47-byte prefix: outer message number u16 LE, total plaintext length u32 LE, 32-byte handshake hash, direction sequence u64 LE, role byte (phone 0/watch 1), then UTF-8 JSON envelope. The envelope repeats protocol, session, decimal-string sequence, message ID, sender, type and payload. Outer framing uses the blueprint's seven-byte header. Only bounded records are allocated before decryption.
+
+The published Cacophony NNpsk0 vector in `tests/fixtures/noise-nnpsk0.json` is copied from Snow's distributed `tests/vectors/cacophony.txt`. Source: [Snow](https://github.com/mcginty/snow), [Noise specification](https://noiseprotocol.org/noise.html). The fixture contains synthetic keys only. The test asserts deterministic handshake ciphertext. Additional Rust tests cover wrong secret, prologue/transcript mutation, fresh session keys, replay, tamper, routing mismatch and READY ordering; JNI and Swift tests exercise the same backend.

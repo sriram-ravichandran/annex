@@ -1,0 +1,12 @@
+// Leave a previously installed differently signed app and its private data alone.
+beforeProject { p ->
+    if (p.path == ':app') {
+        p.plugins.withId('com.android.application') {
+            p.layout.buildDirectory.set(new File(p.rootDir, '../../.local/mac/alongside-build'))
+            p.androidComponents.finalizeDsl { dsl ->
+                dsl.buildTypes.debug.applicationIdSuffix = '.mactest'
+                dsl.sourceSets.debug.manifest.srcFile(new File(p.rootDir, "../../scripts/alongside-manifest.xml"))
+            }
+        }
+    }
+}

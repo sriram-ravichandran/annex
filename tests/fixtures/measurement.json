@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "recordId": "synthetic-heart-1",
+  "revision": 1,
+  "sourceDeviceId": "synthetic-watch",
+  "sourceProvider": "wear_health_services",
+  "metric": "heart_rate",
+  "startUtc": "2026-10-14T06:00:00.000Z",
+  "endUtc": "2026-10-14T06:00:00.000Z",
+  "value": 72,
+  "unit": "bpm",
+  "quality": "valid",
+  "origin": "measured",
+  "timezoneId": "America/Chicago",
+  "sourceBootId": "synthetic-boot",
+  "sourceMonotonicNanos": "18446744073709551615",
+  "workoutId": null,
+  "algorithmVersion": null,
+  "timestampUncertaintyMs": 1000,
+  "deleted": false,
+  "details": null
+}

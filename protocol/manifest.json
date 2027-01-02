@@ -1,0 +1,12 @@
+{
+  "product": "Annex", "protocolVersion": 1, "framingVersion": 1,
+  "service": "b8611250-152b-4ddd-a37f-a7dcd5006f01",
+  "protocolInfo": "b8611251-152b-4ddd-a37f-a7dcd5006f01",
+  "clientToHost": "b8611252-152b-4ddd-a37f-a7dcd5006f01",
+  "hostToClient": "b8611253-152b-4ddd-a37f-a7dcd5006f01",
+  "security": "Noise_NNpsk0_25519_AESGCM_SHA256",
+  "prologue": "Annex/v1/<32 lowercase hex pairing ID>",
+  "maxRecordBytes": 16384, "maxBatchPlaintextBytes": 8192, "maxBatchRecords": 100,
+  "fragmentHeaderBytes": 7, "reassemblyTimeoutMs": 15000,
+  "messages": ["SESSION_READY", "CAPABILITIES", "SETTINGS_PATCH", "HEALTH_BATCH", "DURABLE_ACK", "EXPORT_STATUS", "RESUME_QUERY", "PROFILE_SUMMARY", "ERROR", "CLOCK_ESTIMATE"]
+}

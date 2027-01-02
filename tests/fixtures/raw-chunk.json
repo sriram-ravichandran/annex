@@ -1,0 +1,10 @@
+{
+  "kind": "chunk",
+  "sessionId": "11111111-2222-4333-8444-555555555555",
+  "index": 0,
+  "offset": "0",
+  "byteCount": 58,
+  "sha256": "e0271bdf86f0632ccf4493b90fa1e8f63f8e2f9399c289a8d33bb84f0cea486e",
+  "base64": "eyJhdFV0YyI6IjIwMjYtMTAtMTRUMDY6MDA6MDBaIiwiZ3JlZW5BZGMiOjQyLCJzdGF0dXMiOjB9Cg==",
+  "encoding": "jsonl-v1"
+}

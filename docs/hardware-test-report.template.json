@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "testedAt": null,
+  "watch": {"model": null,"osBuild": null,"apiLevel": null,"abi": null,"healthServicesVersion": null,"samsungSensorServiceVersion": null},
+  "phone": {"model": null,"osBuild": null,"xcodeVersion": null,"signingTeamClass": null,"healthKitSigningValidated": null},
+  "permissions": {},
+  "gates": [
+    {"id":"A","result":"not_tested","configurations":[],"errorCodes":[],"evidenceFiles":[]},
+    {"id":"B","result":"not_tested","customTransport":null,"ancsAuthorized":null,"ancsSubscribed":null,"notificationReceived":null,"amsSubscribed":null,"mediaCommandDelivered":null,"playerResponseObserved":null,"durableHealthReceipt":null,"configurations":[],"errorCodes":[],"evidenceFiles":[]},
+    {"id":"C","result":"not_tested","manualReopeningRequired":null,"configurations":[],"errorCodes":[],"evidenceFiles":[]},
+    {"id":"D","result":"not_tested","capabilityCensus":null,"configurations":[],"errorCodes":[],"evidenceFiles":[]},
+    {"id":"E","result":"not_tested","notificationP95Ms":null,"mediaFeedbackMs":null,"batteryMeasurements":null,"configurations":[],"errorCodes":[],"evidenceFiles":[]}
+  ]
+}

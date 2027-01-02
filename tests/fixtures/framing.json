@@ -1,0 +1,21 @@
+[
+  {
+    "number": 4660,
+    "attBytes": 20,
+    "bodyHex": "616263",
+    "fragmentsHex": [
+      "01341200000100616263"
+    ]
+  },
+  {
+    "number": 65535,
+    "attBytes": 8,
+    "bodyHex": "f09f9982",
+    "fragmentsHex": [
+      "01ffff00000400f0",
+      "01ffff010004009f",
+      "01ffff0200040099",
+      "01ffff0300040082"
+    ]
+  }
+]
